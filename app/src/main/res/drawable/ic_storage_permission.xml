@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Background Circle -->
+    <path
+        android:pathData="M60,60m-60,0a60,60 0,1 1,120 0a60,60 0,1 1,-120 0"
+        android:fillColor="#F0E6FF" />
+        
+    <!-- Folder -->
+    <path
+        android:pathData="M35,40L50,40L55,45L85,45L85,80L35,80Z"
+        android:fillColor="#E8A95C" />
+        
+    <!-- Document -->
+    <path
+        android:pathData="M60,25L80,45L80,65L60,65Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M60,25L60,45L80,45Z"
+        android:fillColor="#F0F0F0" />
+        
+    <!-- Shield -->
+    <path
+        android:pathData="M60,45m-25,0a25,25 0,1 1,50 0a25,25 0,1 1,-50 0"
+        android:fillColor="#8A4FFF" />
+        
+    <!-- Lock -->
+    <path
+        android:pathData="M60,35m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M55,45L65,45L65,55L55,55Z"
+        android:fillColor="#FFFFFF" />
+        
+    <!-- Stars -->
+    <path
+        android:pathData="M85,30L90,35L85,40L80,35Z"
+        android:fillColor="#8A4FFF" />
+    <path
+        android:pathData="M95,45L98,48L95,51L92,48Z"
+        android:fillColor="#8A4FFF" />
+    <path
+        android:pathData="M75,65L80,70L75,75L70,70Z"
+        android:fillColor="#8A4FFF" />
+</vector>

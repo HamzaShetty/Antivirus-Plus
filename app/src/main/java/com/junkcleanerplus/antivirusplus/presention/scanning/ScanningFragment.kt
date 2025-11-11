@@ -1,0 +1,152 @@
+package com.junkcleanerplus.antivirusplus.presention.scanning
+
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Drawable
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
+import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.os.bundleOf
+import androidx.fragment.app.viewModels
+import com.bumptech.glide.Glide
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
+import com.junkcleanerplus.antivirusplus.R
+import com.junkcleanerplus.antivirusplus.databinding.FragmentScanningBinding
+import com.junkcleanerplus.antivirusplus.dialog.StoragePermissionDialog
+import com.junkcleanerplus.antivirusplus.presention.scanning.ScanState
+import com.junkcleanerplus.antivirusplus.presention.scanning.ScanType
+import com.junkcleanerplus.antivirusplus.utils.PermissionUtils
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.io.File
+
+class ScanningFragment : Fragment() {
+
+    private lateinit var binding: FragmentScanningBinding
+    private val viewModel: ScanningViewModel by viewModels()
+
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        binding = FragmentScanningBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+    
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Set up back button
+        binding.imageView6.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        startScanning()
+    }
+    
+
+
+    
+    private fun startScanning() {
+        // Start the scan process in the ViewModel
+        viewModel.startScan(requireContext())
+
+
+        lifecycleScope.launch {
+            binding.imageViewScannerLine.AnimateUpAndDown()
+
+        }
+
+
+        // Observe scan state changes
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+
+                viewModel.scanStats.collect { stats ->
+                    when (stats.scanState) {
+                        is ScanState.Idle -> {
+                            binding.tvScanStatus.text = "Ready to scan"
+                        }
+                        is ScanState.Scanning -> {
+                            binding.tvScanStatus.text = "Scanning in progress..."
+                            binding.progressBar.progress = stats.progress
+                            binding.tvCurrentApp.text = stats.name
+                            val icon =  if(stats.scanType == ScanType.Apps){
+                                requireContext().getAppIcon(stats.packageName)
+                            }else{
+                                File(stats.filePath)
+                            }
+
+                            Glide.with(requireContext())
+                                .load( requireContext().getAppIcon(stats.packageName)) // Use a default file icon
+                                .into(binding.imageViewAppIcon)
+                        }
+                        is ScanState.Completed -> {
+                            binding.tvScanStatus.text = "Scan completed"
+                            binding.tvScanResult.text = "Your device is secure"
+                            binding.tvScanResult.visibility = View.VISIBLE
+                            
+                            // Keep showing the last app icon or use a success icon
+                            if (binding.imageViewAppIcon.drawable == null) {
+                                Glide.with(requireContext())
+                                    .load(R.drawable.ic_app_default)
+                                    .into(binding.imageViewAppIcon)
+                            }
+                            
+                            // Add a slight delay before navigating to result screen
+                            delay(1500)
+                            // Navigate to scan result screen with virus count
+                            val virusCount = stats.suspiciousItems
+                            findNavController().navigate(R.id.scanResultFragment, bundleOf(Pair("virus_count",virusCount)))
+                        }
+                        is ScanState.Error -> {
+                            binding.tvScanStatus.text = "Scan failed"
+                            binding.tvScanResult.text = "Error: ${stats.scanState.message}"
+                            binding.tvScanResult.visibility = View.VISIBLE
+                        }
+                    }
+                }
+            }
+        }
+        
+
+        
+
+    }
+
+    fun Context.getAppIcon(packageName : String) : Drawable? {
+        return try {
+            val applicationInfo = packageManager.getApplicationInfo(packageName, 0)
+            applicationInfo.loadIcon(packageManager)
+        } catch (e: Exception) {
+            getDrawable(R.drawable.ic_app_default)
+
+        }
+    }
+
+    suspend fun View.AnimateUpAndDown(){
+        val travel = 170f
+        val translation = PropertyValuesHolder.ofFloat("translationY", travel, -travel+50)
+        val scaleX = PropertyValuesHolder.ofFloat("scaleX",  0.90f, 1f,0.90f)
+        val animator = ObjectAnimator.ofPropertyValuesHolder(this, translation, scaleX).apply {
+            duration = 600
+            repeatMode = ValueAnimator.REVERSE
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = LinearInterpolator()
+        }
+
+        animator.start()
+
+    }
+}

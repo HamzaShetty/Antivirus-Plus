@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_graph"
+    app:startDestination="@id/startFragment">
+
+    <fragment
+        android:id="@+id/startFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.StartFragment"
+        android:label="fragment_start"
+        tools:layout="@layout/fragment_start" />
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/scanningFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.scanning.ScanningFragment"
+        android:label="fragment_scanning"
+        tools:layout="@layout/fragment_scanning">
+        <action
+            android:id="@+id/action_scanningFragment_to_scanResultFragment"
+            app:destination="@id/scanResultFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scanResultFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.scanning.ScanResultFragment"
+        android:label="fragment_scan_result"
+        tools:layout="@layout/fragment_scan_result">
+        <argument
+            android:name="virusCount"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+</navigation>
