@@ -4,7 +4,6 @@ import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.content.Context
-import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -12,26 +11,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
-import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import com.bumptech.glide.Glide
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.junkcleanerplus.antivirusplus.R
 import com.junkcleanerplus.antivirusplus.databinding.FragmentScanningBinding
-import com.junkcleanerplus.antivirusplus.dialog.StoragePermissionDialog
-import com.junkcleanerplus.antivirusplus.presention.scanning.ScanState
-import com.junkcleanerplus.antivirusplus.presention.scanning.ScanType
-import com.junkcleanerplus.antivirusplus.utils.PermissionUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.Locale
 
 class ScanningFragment : Fragment() {
 
@@ -65,7 +57,6 @@ class ScanningFragment : Fragment() {
 
         lifecycleScope.launch {
             binding.imageViewScannerLine.AnimateUpAndDown()
-
         }
 
 
@@ -79,18 +70,21 @@ class ScanningFragment : Fragment() {
                             binding.tvScanStatus.text = "Ready to scan"
                         }
                         is ScanState.Scanning -> {
-                            binding.tvScanStatus.text = "Scanning in progress..."
-                            binding.progressBar.progress = stats.progress
+                            binding.tvScanStatus.text = String.format(Locale.US,"%.2f%%", stats.progress)
+                            binding.tvScanResult.text = "Scanning in progress..."
+                            binding.progressBar.progress = stats.progress.toInt()
                             binding.tvCurrentApp.text = stats.name
-                            val icon =  if(stats.scanType == ScanType.Apps){
-                                requireContext().getAppIcon(stats.packageName)
-                            }else{
-                                File(stats.filePath)
+                            if(stats.scanType == ScanType.Apps){
+                                Glide.with(requireContext())
+                                    .load( requireContext().getAppIcon(stats.packageName)) // Use a default file icon
+                                    .into(binding.imageViewAppIcon)
+                            }
+                            else{
+                                Glide.with(requireContext())
+                                    .load(File(stats.filePath)) // Use a default file icon
+                                    .into(binding.imageViewAppIcon)
                             }
 
-                            Glide.with(requireContext())
-                                .load( requireContext().getAppIcon(stats.packageName)) // Use a default file icon
-                                .into(binding.imageViewAppIcon)
                         }
                         is ScanState.Completed -> {
                             binding.tvScanStatus.text = "Scan completed"
@@ -106,9 +100,15 @@ class ScanningFragment : Fragment() {
                             
                             // Add a slight delay before navigating to result screen
                             delay(1500)
-                            // Navigate to scan result screen with virus count
+                            // Navigate to scan result screen with virus count and detected threats
                             val virusCount = stats.suspiciousItems
-                            findNavController().navigate(R.id.scanResultFragment, bundleOf(Pair("virus_count",virusCount)))
+                            findNavController().navigate(
+                                R.id.scanResultFragment, 
+                                bundleOf(
+                                    "virus_count" to virusCount,
+                                    "detected_threats" to ArrayList(stats.detectedThreats)
+                                )
+                            )
                         }
                         is ScanState.Error -> {
                             binding.tvScanStatus.text = "Scan failed"
@@ -125,13 +125,12 @@ class ScanningFragment : Fragment() {
 
     }
 
-    fun Context.getAppIcon(packageName : String) : Drawable? {
+    private fun Context.getAppIcon(packageName: String) : Drawable? {
         return try {
             val applicationInfo = packageManager.getApplicationInfo(packageName, 0)
             applicationInfo.loadIcon(packageManager)
         } catch (e: Exception) {
             getDrawable(R.drawable.ic_app_default)
-
         }
     }
 

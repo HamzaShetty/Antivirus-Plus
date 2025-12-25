@@ -6,6 +6,8 @@ import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Window
+import android.view.WindowManager
+import android.widget.LinearLayout
 import com.junkcleanerplus.antivirusplus.databinding.DialogStoragePermissionBinding
 import com.junkcleanerplus.antivirusplus.utils.PermissionUtils
 
@@ -20,6 +22,9 @@ class StoragePermissionDialog(context: Context, private val listener: StoragePer
         binding = DialogStoragePermissionBinding.inflate(LayoutInflater.from(context))
         setContentView(binding.root)
         window?.setBackgroundDrawableResource(android.R.color.transparent)
+        val width = (this.context.resources.displayMetrics.widthPixels * 0.85).toInt() // 85% width
+
+        window?.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT)
         setCancelable(false)
 
         // Set the permission message based on Android version

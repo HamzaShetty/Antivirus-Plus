@@ -43,6 +43,18 @@
         android:src="@drawable/scan_pb_bg_x"
         app:layout_constraintTop_toBottomOf="@+id/imageView6" />
 
+
+    <ImageView
+        android:id="@+id/imageViewRingBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/ring_bg"
+        android:layout_margin="@dimen/_26sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView5"
+        app:layout_constraintEnd_toEndOf="@+id/imageView5"
+        app:layout_constraintStart_toStartOf="@+id/imageView5"
+        app:layout_constraintTop_toTopOf="@+id/imageView5" />
+
     <ImageView
         android:id="@+id/imageViewAppIcon"
         android:layout_width="@dimen/_50sdp"
@@ -59,10 +71,10 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/_24sdp"
         android:src="@drawable/scan_line_x"
-        app:layout_constraintBottom_toBottomOf="@+id/imageView5"
-        app:layout_constraintEnd_toEndOf="@+id/imageView5"
-        app:layout_constraintStart_toStartOf="@+id/imageView5"
-        app:layout_constraintTop_toTopOf="@+id/imageView5" />
+        app:layout_constraintBottom_toBottomOf="@+id/imageViewRingBg"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewRingBg"
+        app:layout_constraintStart_toStartOf="@+id/imageViewRingBg"
+        app:layout_constraintTop_toTopOf="@+id/imageViewRingBg" />
 
     <TextView
         android:id="@+id/tvScanStatus"
@@ -117,6 +129,7 @@
         android:layout_marginTop="@dimen/_8sdp"
         android:layout_marginHorizontal="@dimen/_20sdp"
         android:progress="0"
+        android:visibility="gone"
         android:progressTint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

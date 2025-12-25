@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="AnimatedDotRingView">
+        <attr name="dotCount" format="integer" />
+        <attr name="bigDotInterval" format="integer" />
+        <attr name="perDotDuration" format="integer" />
+        <attr name="scaleFactor" format="float" />
+        <attr name="dotBaseRadius" format="dimension" />
+        <attr name="bigDotBaseRadius" format="dimension" />
+        <attr name="dotColor" format="color" />
+        <attr name="bigDotColor" format="color" />
+    </declare-styleable>
+</resources>

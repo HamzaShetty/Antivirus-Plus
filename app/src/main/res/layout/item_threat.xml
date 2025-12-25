@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_16sdp"
+    android:layout_marginVertical="@dimen/_8sdp"
+    android:background="@drawable/round_20_dp"
+    android:backgroundTint="@color/card_color"
+    android:padding="@dimen/_12sdp">
+
+    <ImageView
+        android:id="@+id/ivThreatIcon"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:src="@drawable/x_bug"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvThreatTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:fontFamily="@font/lato_bold"
+        android:text="Malware Detected"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/ivThreatIcon"
+        app:layout_constraintTop_toTopOf="@+id/ivThreatIcon" />
+
+    <TextView
+        android:id="@+id/tvThreatPath"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/lato"
+        android:text="File storage/emulated/0/Download/cicar.com.zip contains malicious code."
+        android:textColor="#80FFFFFF"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tvThreatTitle"
+        app:layout_constraintTop_toBottomOf="@+id/tvThreatTitle" />
+
+    <TextView
+        android:id="@+id/tvDetectionId"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/lato"
+        android:text="Detection ID: 67b286a52ccd"
+        android:textColor="#80FFFFFF"
+        android:textSize="@dimen/_9ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tvThreatPath"
+        app:layout_constraintTop_toBottomOf="@+id/tvThreatPath" />
+
+    <TextView
+        android:id="@+id/btnIgnore"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_35sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:background="@drawable/stroke_button_bg"
+        android:fontFamily="@font/lato"
+        android:text="Ignore"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11ssp"
+        app:layout_constraintEnd_toStartOf="@+id/btnRemove"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvDetectionId" />
+
+    <Button
+        android:id="@+id/btnRemove"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_35sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:background="@drawable/btn_allow_background"
+        android:fontFamily="@font/lato"
+        android:textFontWeight="600"
+        android:text="Remove"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11ssp"
+        app:layout_constraintBottom_toBottomOf="@+id/btnIgnore"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btnIgnore"
+        app:layout_constraintTop_toTopOf="@+id/btnIgnore" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -42,8 +42,20 @@ class StartFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        activity?.let {
+            it.window.navigationBarColor = it.getColor(R.color.app_color)
+        }
         _binding = null
     }
+
+    override fun onResume() {
+        super.onResume()
+
+        activity?.let {
+            it.window.navigationBarColor = it.getColor(R.color.primary_two)
+        }
+    }
+
 
 
 

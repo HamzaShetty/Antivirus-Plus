@@ -24,193 +24,173 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/lato"
-        android:text="Scan Now"
+        android:text="Scan Summary"
+        android:textFontWeight="600"
         android:textColor="@color/white"
-        android:textSize="@dimen/_17sdp"
+        android:textSize="@dimen/_18ssp"
         app:layout_constraintBottom_toBottomOf="@+id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/btnBack" />
 
-    <!-- Circular graphic with checkmark -->
-    <FrameLayout
-        android:id="@+id/circularGraphic"
-        android:layout_width="@dimen/_220sdp"
-        android:layout_height="@dimen/_220sdp"
-        android:layout_marginTop="@dimen/_50sdp"
+
+    <ImageView
+        android:id="@+id/outerRing"
+        android:layout_width="@dimen/_160sdp"
+        android:layout_height="@dimen/_160sdp"
+        android:src="@drawable/x_safe"
+        android:layout_marginTop="@dimen/_16sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnBack">
+        app:layout_constraintTop_toBottomOf="@+id/btnBack" />
 
-        <!-- Outer ring with dots (using DottedRingView) -->
-        <ImageView
-            android:id="@+id/outerRing"
+
+
+
+        <!-- Result text -->
+        <TextView
+            android:id="@+id/tvDeviceSafe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:fontFamily="@font/lato"
+            android:text="Your Device is Safe"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/outerRing" />
+
+        <TextView
+            android:id="@+id/tvVirusCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/lato_black"
+            android:text="0 Virus Found!"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_32sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvDeviceSafe" />
+
+        <!-- Threats List (visible only when viruses found) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvThreats"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/scan_pb_bg_x" />
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:visibility="gone"
+            android:layout_marginBottom="@dimen/_12sdp"
+            app:layout_constraintBottom_toTopOf="@+id/btnDeleteAll"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvVirusCount" />
 
-        <!-- Middle ring -->
-        <View
-            android:id="@+id/middleRing"
-            android:layout_width="@dimen/_180sdp"
-            android:layout_height="@dimen/_180sdp"
-            android:layout_gravity="center"
-            android:background="@drawable/ring_background" />
+        <!-- Delete All Viruses Button (visible only when viruses found) -->
 
-        <!-- Inner purple circle with checkmark -->
-        <FrameLayout
-            android:id="@+id/innerCircle"
-            android:layout_width="@dimen/_140sdp"
-            android:layout_height="@dimen/_140sdp"
-            android:layout_gravity="center"
-            android:background="@drawable/circle_purple_background">
 
-            <ImageView
-                android:id="@+id/ivCheckmark"
-                android:layout_width="@dimen/_60sdp"
-                android:layout_height="@dimen/_60sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_checkmark" />
-        </FrameLayout>
-    </FrameLayout>
+        <Button
+            android:id="@+id/btnDeleteAll"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_50sdp"
+            android:layout_marginHorizontal="@dimen/_24sdp"
+            android:background="@drawable/btn_allow_background"
+            android:fontFamily="@font/lato_bold"
+            android:text="Delete All Viruses"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_13ssp"
+            android:visibility="gone"
+            android:layout_marginBottom="?actionBarSize"
+            app:layout_constraintBottom_toBottomOf="@+id/clSuggestion1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Result text -->
-    <TextView
-        android:id="@+id/tvDeviceSafe"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Your Device is Safe"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_15sdp"
-        android:fontFamily="@font/lato"
-        android:layout_marginTop="@dimen/_30sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/circularGraphic" />
 
-    <TextView
-        android:id="@+id/tvVirusCount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="0 Virus Found!"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_32sdp"
-        android:fontFamily="@font/lato_black"
-        android:layout_marginTop="@dimen/_8sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvDeviceSafe" />
-
-    <!-- Suggestions section -->
+        <!-- Suggestions section -->
     <TextView
         android:id="@+id/tvSuggestionsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:fontFamily="@font/lato_bold"
         android:text="Suggestions For You"
+        android:layout_marginBottom="@dimen/_12sdp"
         android:textColor="@color/white"
         android:textSize="@dimen/_18sdp"
-        android:fontFamily="@font/lato_bold"
-        android:layout_marginTop="@dimen/_40sdp"
-        android:layout_marginStart="@dimen/_20sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvVirusCount" />
+        app:layout_constraintBottom_toTopOf="@+id/clSuggestion1"
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Suggestions RecyclerView or ScrollView -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollViewSuggestions"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginBottom="@dimen/_20sdp"
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clSuggestion1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:background="@drawable/round_20_dp"
+        android:backgroundTint="@color/card_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvSuggestionsTitle">
+        app:layout_constraintStart_toStartOf="@+id/tvSuggestionsTitle">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <ImageView
+            android:id="@+id/imageView4"
+            android:layout_width="@dimen/_56sdp"
+            android:layout_height="@dimen/_56sdp"
+            android:layout_marginStart="@dimen/_13sdp"
+            android:src="@drawable/bin_home_x"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/_20sdp">
+            android:layout_margin="@dimen/_13sdp"
+            android:fontFamily="@font/lato_bold"
+            android:text="Junk Files"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_13ssp"
+            app:layout_constraintStart_toEndOf="@+id/imageView4"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Junk Files Suggestion Card -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/cardJunkFiles"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/suggestion_card_background"
-                android:padding="@dimen/_16sdp"
-                android:layout_marginBottom="@dimen/_12sdp"
-                android:clickable="true"
-                android:focusable="true">
+        <TextView
+            android:id="@+id/textView6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/lato"
+            android:text="Free up your storage by cleaning junk"
+            android:textColor="#80FFFFFF"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintStart_toStartOf="@+id/textView4"
+            app:layout_constraintTop_toBottomOf="@+id/textView4" />
 
-                <FrameLayout
-                    android:id="@+id/iconContainer"
-                    android:layout_width="@dimen/_48sdp"
-                    android:layout_height="@dimen/_48sdp"
-                    android:background="@drawable/circle_purple_background"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
 
-                    <ImageView
-                        android:id="@+id/ivTrashIcon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_trash" />
-                </FrameLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_13sdp"
+            android:layout_marginBottom="@dimen/_11sdp"
+            android:background="@drawable/btn_allow_background"
+            android:fontFamily="@font/lato_bold"
+            android:gravity="center"
+            android:text="Clear junk Files"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10ssp"
+            app:cornerRadius="20dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textView6"
+            app:layout_constraintTop_toBottomOf="@+id/textView6" />
 
-                <LinearLayout
-                    android:id="@+id/textContainer"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/_12sdp"
-                    app:layout_constraintStart_toEndOf="@+id/iconContainer"
-                    app:layout_constraintTop_toTopOf="@+id/iconContainer"
-                    app:layout_constraintBottom_toBottomOf="@+id/iconContainer"
-                    app:layout_constraintEnd_toStartOf="@+id/btnClearJunk">
-
-                    <TextView
-                        android:id="@+id/tvJunkFilesTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Junk Files"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_16sdp"
-                        android:fontFamily="@font/lato_bold" />
-
-                    <TextView
-                        android:id="@+id/tvJunkFilesSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Free up your storage"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sdp"
-                        android:fontFamily="@font/lato"
-                        android:alpha="0.7" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnClearJunk"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Clear Junk Files"
-                    android:textColor="@color/white"
-                    android:textAllCaps="false"
-                    android:textSize="@dimen/_13sdp"
-                    android:fontFamily="@font/lato_bold"
-                    android:background="@drawable/button_purple_background"
-                    android:paddingHorizontal="@dimen/_16sdp"
-                    android:paddingVertical="@dimen/_8sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
 

@@ -35,15 +35,35 @@ class HomeFragment : Fragment() {
 
         // Set up scan button click listener
         binding.ivScanNow.setOnClickListener {
-            checkPermissionAndNavigate()
+            checkPermissionAndNavigate(R.id.scanningFragment)
+        }
+
+        binding.buttonScanNow.setOnClickListener {
+            checkPermissionAndNavigate(R.id.scanningFragment)
+        }
+
+        binding.btnJunkScan.setOnClickListener {
+            checkPermissionAndNavigate(R.id.junkCleanerFragment)
+        }
+
+        binding.btnDeviceInfo.setOnClickListener {
+            findNavController().navigate(R.id.deviceInfoFragment)
+        }
+
+        binding.btnBattery.setOnClickListener {
+            findNavController().navigate(R.id.batteryInfoFragment)
+        }
+
+        binding.btnStorageAnalyzer.setOnClickListener {
+            checkPermissionAndNavigate(R.id.storageAnalyzerFragment)
         }
 
     }
-    private fun checkPermissionAndNavigate() {
+    private fun checkPermissionAndNavigate(destinationId :Int) {
         permissionManager.requestStoragePermission(object : StoragePermissionCallback {
             override fun onStoragePermissionGranted() {
                 // Navigate to scanning fragment
-                findNavController().navigate(R.id.scanningFragment)
+                findNavController().navigate(destinationId)
             }
 
             override fun onStoragePermissionDenied() {

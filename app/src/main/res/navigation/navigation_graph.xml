@@ -36,4 +36,41 @@
             app:argType="integer"
             android:defaultValue="0" />
     </fragment>
+    <fragment
+        android:id="@+id/junkCleanerFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.junk.JunkCleanerFragment"
+        android:label="JunkCleanerFragment">
+        <action
+            android:id="@+id/action_junkCleanerFragment_to_junkResultFragment"
+            app:destination="@id/junkResultFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/junkResultFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.junk.JunkCleanResultFragment"
+        android:label="fragment_junk_clean_result"
+        tools:layout="@layout/fragment_junk_clean_result">
+        <argument
+            android:name="total_size"
+            app:argType="long"
+            android:defaultValue="0L" />
+        <argument
+            android:name="total_files"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+    <fragment
+        android:id="@+id/deviceInfoFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.deviceinfo.DeviceInfoFragment"
+        android:label="fragment_device_info"
+        tools:layout="@layout/fragment_device_info" />
+    <fragment
+        android:id="@+id/batteryInfoFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.deviceinfo.BatteryInfoFragment"
+        android:label="fragment_battery_info"
+        tools:layout="@layout/fragment_battery_info" />
+    <fragment
+        android:id="@+id/storageAnalyzerFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.storageanalyzer.StorageAnalyzerFragment"
+        android:label="fragment_storage_analyzer"
+        tools:layout="@layout/fragment_storage_analyzer" />
 </navigation>

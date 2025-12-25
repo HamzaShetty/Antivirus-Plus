@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_color">
+
+    <ImageView
+        android:id="@+id/imageView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/back_arrow_x"
+        android:padding="@dimen/_13sdp"
+        android:layout_marginTop="?attr/actionBarSize"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lato"
+        android:text="Scanning"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_17sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView6"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/imageView6" />
+
+
+    <com.junkcleanerplus.antivirusplus.utils.DottedRingView
+        android:id="@+id/dottedRingView"
+        android:layout_width="@dimen/_220sdp"
+        android:layout_height="@dimen/_220sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_33sdp"
+        android:src="@drawable/scan_pb_bg_x"
+        app:layout_constraintTop_toBottomOf="@+id/imageView6" />
+
+
+    <ImageView
+        android:id="@+id/imageViewRingBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/ring_bg"
+        android:layout_margin="@dimen/_26sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/dottedRingView"
+        app:layout_constraintEnd_toEndOf="@+id/dottedRingView"
+        app:layout_constraintStart_toStartOf="@+id/dottedRingView"
+        app:layout_constraintTop_toTopOf="@+id/dottedRingView" />
+
+
+    <!-- Scanning state UI elements -->
+    <ImageView
+        android:id="@+id/imageViewJunkTypebg"
+        android:layout_width="@dimen/_65sdp"
+        android:layout_height="@dimen/_65sdp"
+        android:src="@drawable/junk_types_bg_ic"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/dottedRingView"
+        app:layout_constraintEnd_toEndOf="@+id/dottedRingView"
+        app:layout_constraintStart_toStartOf="@+id/dottedRingView"
+        app:layout_constraintTop_toTopOf="@+id/dottedRingView" />
+
+    <ImageView
+        android:id="@+id/imageViewAppIcon"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/dottedRingView"
+        app:layout_constraintEnd_toEndOf="@+id/dottedRingView"
+        app:layout_constraintStart_toStartOf="@+id/dottedRingView"
+        app:layout_constraintTop_toTopOf="@+id/dottedRingView"
+        tools:src="@tools:sample/avatars" />
+
+    <ImageView
+        android:id="@+id/imageViewScannerLine"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_24sdp"
+        android:src="@drawable/scan_line_x"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/imageViewRingBg"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewRingBg"
+        app:layout_constraintStart_toStartOf="@+id/imageViewRingBg"
+        app:layout_constraintTop_toTopOf="@+id/imageViewRingBg" />
+
+    <!-- Result state UI elements (inside circle) -->
+    <TextView
+        android:id="@+id/tvJunkSize"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lato_black"
+        android:includeFontPadding="false"
+        android:text="325"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_36ssp"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/dottedRingView"
+        app:layout_constraintEnd_toEndOf="@+id/dottedRingView"
+        app:layout_constraintHorizontal_bias="0.43"
+        app:layout_constraintStart_toStartOf="@+id/dottedRingView"
+        app:layout_constraintTop_toTopOf="@+id/dottedRingView"
+        app:layout_constraintVertical_bias="0.43" />
+
+    <TextView
+        android:id="@+id/tvUnit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lato"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_18sdp"
+        android:text="MB"
+        android:includeFontPadding="false"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:visibility="gone"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tvJunkSize"
+        app:layout_constraintStart_toEndOf="@+id/tvJunkSize" />
+
+    <!-- Progress/Result text below circle -->
+    <TextView
+        android:id="@+id/tvProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lato_black"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_23sdp"
+        android:layout_marginTop="@dimen/_17sdp"
+        android:text="0%"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dottedRingView" />
+
+    <TextView
+        android:id="@+id/tvScanStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Scanning your device"
+        android:layout_marginTop="@dimen/_13sdp"
+        android:fontFamily="@font/lato"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13sdp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvProgress" />
+
+    <!-- Result state UI elements (below circle) -->
+    <TextView
+        android:id="@+id/tvJunkFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:fontFamily="@font/lato"
+        android:text="Junk Found on Your Device"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_9ssp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvJunkSize" />
+
+    <TextView
+        android:id="@+id/tvDisclaimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:fontFamily="@font/lato"
+        android:text="Clean Up doesn't Delete your Personal Data"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11sdp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dottedRingView" />
+
+    <!-- Clean button -->
+    <Button
+        android:id="@+id/btnClean"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_46sdp"
+        android:layout_marginHorizontal="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_40sdp"
+        android:background="@drawable/round_100_dp"
+        android:backgroundTint="#8A53D9"
+        android:fontFamily="@font/lato_bold"
+        android:text="Clean 325 MB"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_14ssp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

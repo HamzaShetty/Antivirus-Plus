@@ -12,5 +12,9 @@
     <color name="primary_dark">#006464</color>
     <color name="primary_two">#8A53D9</color>
     <color name="card_color">#222324</color>
+    <color name="red_junk_color">#BB0000</color>
+
+    <color name="orange_device_info_color">#FFA800</color>
+    <color name="green_battery_color">#00C614</color>
 
 </resources>
