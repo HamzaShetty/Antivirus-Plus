@@ -73,4 +73,9 @@
         android:name="com.junkcleanerplus.antivirusplus.presention.storageanalyzer.StorageAnalyzerFragment"
         android:label="fragment_storage_analyzer"
         tools:layout="@layout/fragment_storage_analyzer" />
+    <fragment
+        android:id="@+id/suggestionFragment"
+        android:name="com.junkcleanerplus.antivirusplus.presention.menu.SuggestionFragment"
+        android:label="fragment_suggestion"
+        tools:layout="@layout/fragment_suggestion" />
 </navigation>

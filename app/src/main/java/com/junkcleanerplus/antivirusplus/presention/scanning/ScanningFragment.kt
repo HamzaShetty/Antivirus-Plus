@@ -20,6 +20,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.junkcleanerplus.antivirusplus.R
 import com.junkcleanerplus.antivirusplus.databinding.FragmentScanningBinding
+import com.junkcleanerplus.antivirusplus.dialog.StopScanDialog
+import com.junkcleanerplus.antivirusplus.raw_code.handleBackPress
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
@@ -29,6 +31,7 @@ class ScanningFragment : Fragment() {
 
     private lateinit var binding: FragmentScanningBinding
     private val viewModel: ScanningViewModel by viewModels()
+    private var isScanning: Boolean = false
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -41,7 +44,12 @@ class ScanningFragment : Fragment() {
 
         // Set up back button
         binding.imageView6.setOnClickListener {
-            findNavController().navigateUp()
+            handleBack()
+        }
+
+        // Handle system back press
+        handleBackPress {
+            handleBack()
         }
 
         startScanning()
@@ -67,9 +75,11 @@ class ScanningFragment : Fragment() {
                 viewModel.scanStats.collect { stats ->
                     when (stats.scanState) {
                         is ScanState.Idle -> {
+                            isScanning = false
                             binding.tvScanStatus.text = "Ready to scan"
                         }
                         is ScanState.Scanning -> {
+                            isScanning = true
                             binding.tvScanStatus.text = String.format(Locale.US,"%.2f%%", stats.progress)
                             binding.tvScanResult.text = "Scanning in progress..."
                             binding.progressBar.progress = stats.progress.toInt()
@@ -87,6 +97,7 @@ class ScanningFragment : Fragment() {
 
                         }
                         is ScanState.Completed -> {
+                            isScanning = false
                             binding.tvScanStatus.text = "Scan completed"
                             binding.tvScanResult.text = "Your device is secure"
                             binding.tvScanResult.visibility = View.VISIBLE
@@ -111,6 +122,7 @@ class ScanningFragment : Fragment() {
                             )
                         }
                         is ScanState.Error -> {
+                            isScanning = false
                             binding.tvScanStatus.text = "Scan failed"
                             binding.tvScanResult.text = "Error: ${stats.scanState.message}"
                             binding.tvScanResult.visibility = View.VISIBLE
@@ -123,6 +135,28 @@ class ScanningFragment : Fragment() {
 
         
 
+    }
+
+    private fun handleBack() {
+        val inProgress = isScanning || viewModel.scanStats.value.scanState is ScanState.Scanning
+        if (inProgress) {
+            showStopScanDialog()
+        } else {
+            findNavController().navigateUp()
+        }
+    }
+
+    private fun showStopScanDialog() {
+        StopScanDialog(requireContext(), object : StopScanDialog.StopScanListener {
+            override fun onStopConfirmed() {
+                viewModel.stopScan()
+                findNavController().navigateUp()
+            }
+
+            override fun onKeepScanning() {
+                // Do nothing, just dismiss
+            }
+        }).show()
     }
 
     private fun Context.getAppIcon(packageName: String) : Drawable? {

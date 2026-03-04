@@ -6,6 +6,7 @@ import android.os.Environment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.junkcleanerplus.antivirusplus.raw_code.getAllFilesCount
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,7 @@ class JunkScanViewModel : ViewModel() {
 
     private val _scanState = MutableStateFlow<JunkScanState>(JunkScanState.Idle)
     val scanState = _scanState.asStateFlow()
+    private var scanJob: Job? = null
 
     private val junkExtensions = setOf("tmp", "temp", "log", "exo", "thumb", "thumbnail", "bak", "old")
     private val junkNameContains = listOf("cache", "tmp", "thumbnail", "thumb", "residual", "trash", "temp", "cache")
@@ -31,7 +33,8 @@ class JunkScanViewModel : ViewModel() {
      * NOTE: requires appropriate permissions (MANAGE_EXTERNAL_STORAGE on Android 11+), otherwise many files will be inaccessible.
      */
     fun startScan() {
-        viewModelScope.launch(Dispatchers.IO) {
+        if (scanJob?.isActive == true) return
+        scanJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 _scanState.value = JunkScanState.Started
                 _scanState.value = JunkScanState.Fetching
@@ -123,6 +126,12 @@ class JunkScanViewModel : ViewModel() {
                 _scanState.value = JunkScanState.Error("Scan failed: ${t.message ?: t.javaClass.simpleName}")
             }
         }
+    }
+
+    fun stopScan() {
+        scanJob?.cancel()
+        scanJob = null
+        _scanState.value = JunkScanState.Idle
     }
 
     fun deleteItems(items: List<JunkItem>) {

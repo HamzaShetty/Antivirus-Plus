@@ -58,6 +58,11 @@ class HomeFragment : Fragment() {
             checkPermissionAndNavigate(R.id.storageAnalyzerFragment)
         }
 
+        binding.imageView.setOnClickListener {
+            val bottomSheet = com.junkcleanerplus.antivirusplus.presention.menu.MenuBottomSheetFragment()
+            bottomSheet.show(childFragmentManager, "MenuBottomSheet")
+        }
+
     }
     private fun checkPermissionAndNavigate(destinationId :Int) {
         permissionManager.requestStoragePermission(object : StoragePermissionCallback {

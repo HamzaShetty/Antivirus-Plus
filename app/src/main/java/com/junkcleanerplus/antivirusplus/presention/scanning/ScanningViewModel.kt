@@ -9,6 +9,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.junkcleanerplus.antivirusplus.raw_code.getAllFilesCount
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,13 +25,15 @@ class ScanningViewModel : ViewModel() {
     private val _scanStats = MutableStateFlow(ScanStats())
     val scanStats: StateFlow<ScanStats> = _scanStats
 
+    private var scanJob: Job? = null
 
     companion object {
         val definitions = mutableListOf<String>()
     }
 
     fun startScan(context: Context) {
-        viewModelScope.launch(IO) {
+        if (scanJob?.isActive == true) return
+        scanJob = viewModelScope.launch(IO) {
             try {
                 val appList = context.packageManager.getInstalledApplications(0)
                 val hashesList = readVirusDefinitions(context)
@@ -131,6 +134,12 @@ class ScanningViewModel : ViewModel() {
                 _scanStats.value = _scanStats.value.copy(scanState = ScanState.Error(e.message ?: "Unknown error"))
             }
         }
+    }
+
+    fun stopScan() {
+        scanJob?.cancel()
+        scanJob = null
+        _scanStats.value = ScanStats(scanState = ScanState.Idle)
     }
 
 

@@ -3,4 +3,13 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="antivirus_plus">Antivirus Plus</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="suggestions">Suggestions &amp; Improvements</string>
+    <string name="rate_app">Rate App</string>
+    <string name="submit">Submit</string>
+    <string name="suggestion_hint">Tell us how we can improve...</string>
+    <string name="thank_you_feedback">Thank you for your feedback!</string>
+    <string name="rate_us_title">Enjoying the app?</string>
+    <string name="rate_us_msg">Please take a moment to rate us on the Play Store.</string>
+    <string name="exit_app">Exit App</string>
 </resources>

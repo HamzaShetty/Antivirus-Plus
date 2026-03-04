@@ -12,6 +12,8 @@ import androidx.navigation.fragment.findNavController
 import com.junkcleanerplus.antivirusplus.R
 import com.junkcleanerplus.antivirusplus.databinding.FragmentJunkCleanerBinding
 import com.junkcleanerplus.antivirusplus.raw_code.formatBytes
+import com.junkcleanerplus.antivirusplus.dialog.StopScanDialog
+import com.junkcleanerplus.antivirusplus.raw_code.handleBackPress
 
 
 class JunkCleanerFragment : Fragment() {
@@ -19,6 +21,7 @@ class JunkCleanerFragment : Fragment() {
     private lateinit var binding: FragmentJunkCleanerBinding
     private val vm: JunkScanViewModel by viewModels()
     private var junkItems: List<JunkItem> = emptyList()
+    private var isScanning: Boolean = false
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -31,7 +34,12 @@ class JunkCleanerFragment : Fragment() {
 
         // Setup back button
         binding.imageView6.setOnClickListener {
-            findNavController().navigateUp()
+            handleBack()
+        }
+
+        // Handle system back press
+        handleBackPress {
+            handleBack()
         }
 
         // Start scanning
@@ -41,30 +49,68 @@ class JunkCleanerFragment : Fragment() {
         lifecycleScope.launchWhenStarted {
             vm.scanState.collect { state ->
                 when (state) {
-                    is JunkScanState.Idle -> { /* show idle UI */ }
-                    is JunkScanState.Started -> { /* show spinner / "Scanning started" */ }
+                    is JunkScanState.Idle -> {
+                        isScanning = false
+                        /* show idle UI */
+                    }
+                    is JunkScanState.Started -> {
+                        isScanning = true
+                        /* show spinner / "Scanning started" */
+                    }
                     is JunkScanState.Fetching -> {
+                        isScanning = true
                         showScanningState()
                         binding.tvProgress.text = "Fetching files..."
                         binding.tvScanStatus.text = "Please wait..."
                         binding.imageViewScannerLine.visibility = View.GONE
                     }
                     is JunkScanState.Progress -> {
+                        isScanning = true
                         showScanningState()
                         binding.imageViewScannerLine.visibility = View.VISIBLE
                         binding.tvProgress.text = "${state.percent}%"
                         binding.tvScanStatus.text = "Scanned: ${state.scannedFiles}, Found: ${state.foundFiles}, ${formatBytes(state.foundSize)}"
                     }
                     is JunkScanState.Completed -> {
+                        isScanning = false
                         junkItems = state.items
                         showResultState(state.totalSize, state.totalFiles)
                     }
                     is JunkScanState.Error -> {
+                        isScanning = false
                         Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                     }
                 }
             }
         }
+    }
+
+    private fun handleBack() {
+        val inProgress = isScanning || when (vm.scanState.value) {
+            is JunkScanState.Started,
+            is JunkScanState.Fetching,
+            is JunkScanState.Progress -> true
+            else -> false
+        }
+
+        if (inProgress) {
+            showStopScanDialog()
+        } else {
+            findNavController().navigateUp()
+        }
+    }
+
+    private fun showStopScanDialog() {
+        StopScanDialog(requireContext(), object : StopScanDialog.StopScanListener {
+            override fun onStopConfirmed() {
+                vm.stopScan()
+                findNavController().navigateUp()
+            }
+
+            override fun onKeepScanning() {
+                // Do nothing, just dismiss
+            }
+        }).show()
     }
 
     private fun showScanningState() {
